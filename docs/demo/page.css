@@ -1,0 +1,96 @@
+:root {
+  --marker: #ffe27a; --marker-ink: #2b2100;
+  --pen: #d5ecee; --pen-line: #0b5560;
+  --known: #0b74a0; --unseen: #c0561b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --marker: #6b5310; --marker-ink: #fff3c9; --pen: #1d464c; --pen-line: #8fd3dc; --known: #3fa6d0; --unseen: #e07f45; }
+}
+body { padding-bottom: 13rem; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 var(--s2); }
+p { margin: 0 0 var(--s2); max-width: 70ch; }
+header, main, footer, #problem { max-width: 84rem; margin-inline: auto; padding-inline: var(--s4); }
+header { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); justify-content: space-between; align-items: end;
+  padding-block: var(--s4) var(--s3); }
+header p { margin: 0; color: var(--soft); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: end; }
+.note, footer { color: var(--soft); font-size: .9rem; }
+footer { padding-block: var(--s4); }
+label { font-size: .9rem; }
+button, select, input { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--soft);
+  border-radius: 6px; padding: .4rem .75rem; min-height: 2.5rem; max-width: 100%; }
+button { cursor: pointer; }
+button:hover:enabled { border-color: var(--accent); }
+button:disabled, input:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
+.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.tools select { display: block; width: 19rem; }
+.file input { display: block; width: 15rem; border-style: dashed; padding: .3rem .5rem; }
+#problem { background: var(--no-wash); color: var(--no); padding-block: var(--s2); border-radius: var(--radius); }
+
+main { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s4) var(--s5); }
+section, #fields li { scroll-margin-top: 5rem; }
+#letter { background: var(--sheet); border: 1px solid var(--line); padding: var(--s4); white-space: pre-wrap;
+  overflow-wrap: anywhere; font: .82rem/1.75 var(--mono); }
+mark { color: inherit; background: var(--pen); border-bottom: 2px solid var(--pen-line); padding: .1em 0;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+mark.waiting { background: var(--marker); color: var(--marker-ink); border-bottom: 2px dashed currentColor; }
+mark.reviewed { background: var(--yes-wash); border-bottom: 3px double var(--yes); }
+.key mark { padding: .1em .4em; margin-right: var(--s2); font-size: .9rem; }
+#letter mark { cursor: pointer; }
+#letter mark.chosen { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+#fields { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+#fields li { border-bottom: 1px solid var(--line); }
+.row { width: 100%; display: grid; grid-template-columns: 9.5rem 1fr auto; gap: var(--s1) var(--s3); align-items: baseline;
+  text-align: left; background: none; border: 0; border-radius: 0; padding: .55rem .5rem; }
+.row strong { font-weight: 600; overflow-wrap: anywhere; }
+.row .status { font-size: .85rem; color: var(--soft); }
+.row .status.waiting { background: var(--marker); color: var(--marker-ink); padding: 0 .5em; border-radius: 4px; font-weight: 600; }
+.row .status.reviewed { color: var(--yes); font-weight: 600; }
+li.open { background: var(--sheet); box-shadow: inset 4px 0 0 var(--accent); }
+.detail { padding: 0 var(--s3) var(--s3) var(--s3); }
+.detail blockquote { margin: 0 0 var(--s2); padding-left: var(--s3); border-left: 3px solid var(--line); font: .86rem/1.5 var(--mono); }
+.detail form { display: grid; gap: var(--s2); }
+.detail .buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.detail label input, .detail label select { display: block; width: 100%; }
+.refused { background: var(--no-wash); color: var(--no); padding: var(--s2); border-radius: 6px; margin: 0; }
+
+#record-part, #trust-part { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: var(--s4); }
+.scroll { overflow-x: auto; }
+.sideways { display: none; }
+td:first-child { white-space: nowrap; }
+#history td, #trust-table td { min-width: 6.5rem; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; background: var(--sheet); }
+th, td { text-align: left; padding: .4rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.wide { min-width: 12rem; }
+tr.person td { background: var(--yes-wash); }
+#trust-part { display: grid; grid-template-columns: minmax(0, 1fr); }
+#chart svg { width: 100%; max-width: 44rem; height: auto; background: var(--sheet); display: block; margin-block: var(--s2); }
+#chart text { fill: var(--soft); font: 13px var(--font); }
+#chart .name { fill: var(--ink); font-weight: 600; }
+#chart .grid { stroke: var(--line); }
+#chart .known { stroke: var(--known); } #chart .unseen { stroke: var(--unseen); stroke-dasharray: 7 4; }
+#chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+#chart circle.known { fill: var(--known); } #chart circle.unseen { fill: var(--unseen); }
+#chart circle.known, #chart circle.unseen { stroke: var(--sheet); stroke-width: 2; stroke-dasharray: none; }
+#chart .hit { fill: transparent; stroke: none; }
+
+#guide { position: fixed; inset: auto 0 0 0; z-index: 6; background: var(--sheet); border-top: 3px solid var(--accent);
+  padding: var(--s3) max(var(--s4), calc((100vw - 84rem) / 2 + var(--s4))); display: grid;
+  grid-template-columns: 1fr auto; gap: 0 var(--s4); align-items: center; }
+#guide p { margin: 0; }
+#guide-count { grid-column: 1 / -1; font-size: .85rem; color: var(--soft); }
+#guide-text { max-width: 90ch; }
+
+@media (max-width: 52rem) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  header, main, footer, #problem { padding-inline: var(--s3); }
+  #letter { padding: var(--s3); font-size: .74rem; }
+  .soft { white-space: normal; }
+  .sideways { display: block; }
+  .row { grid-template-columns: 1fr auto; } .row .label { grid-column: 1 / -1; font-size: .85rem; color: var(--soft); }
+  .tools > *, .tools select, .file input { width: 100%; }
+  #guide { grid-template-columns: 1fr; gap: var(--s2); padding: var(--s2) var(--s3) var(--s3); font-size: .95rem; }
+  #guide div { display: flex; justify-content: space-between; }
+}

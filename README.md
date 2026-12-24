@@ -71,7 +71,7 @@ Brackets are 95% intervals. "None wrong in 203" still allows up to about 2%. Tra
 
 ## What was tested
 
-TESTCOUNT automated tests, including these attempts to break it:
+100 automated tests, including these attempts to break it:
 
 | Attempt | Result |
 |---|---|
