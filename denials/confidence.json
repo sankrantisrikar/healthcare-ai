@@ -1,0 +1,116 @@
+{
+ "rules": {
+  "date|labelled": [
+   347,
+   347
+  ],
+  "id|labelled": [
+   224,
+   224
+  ],
+  "money|labelled": [
+   214,
+   214
+  ],
+  "money|unexplained value": [
+   1,
+   2
+  ],
+  "reason|labelled": [
+   108,
+   108
+  ]
+ },
+ "model": {
+  "date|sure": [
+   346,
+   346
+  ],
+  "date|unsure": [
+   1,
+   1
+  ],
+  "id|sure": [
+   224,
+   229
+  ],
+  "money|sure": [
+   185,
+   195
+  ],
+  "money|unsure": [
+   29,
+   34
+  ],
+  "reason|sure": [
+   89,
+   101
+  ],
+  "reason|unsure": [
+   2,
+   17
+  ]
+ },
+ "both": {
+  "date|labelled|sure": [
+   346,
+   346
+  ],
+  "date|labelled|unsure": [
+   1,
+   1
+  ],
+  "id|labelled|sure": [
+   224,
+   224
+  ],
+  "money|labelled|rejected": [
+   1,
+   1
+  ],
+  "money|labelled|sure": [
+   185,
+   185
+  ],
+  "money|labelled|unsure": [
+   28,
+   28
+  ],
+  "money|missing|sure": [
+   0,
+   4
+  ],
+  "money|missing|unsure": [
+   0,
+   5
+  ],
+  "money|unexplained value|sure": [
+   0,
+   1
+  ],
+  "money|unexplained value|unsure": [
+   1,
+   1
+  ],
+  "reason|labelled|rejected": [
+   2,
+   2
+  ],
+  "reason|labelled|sure": [
+   89,
+   89
+  ],
+  "reason|labelled|unsure": [
+   2,
+   2
+  ],
+  "reason|missing|sure": [
+   0,
+   1
+  ],
+  "reason|missing|unsure": [
+   0,
+   11
+  ]
+ }
+}

@@ -1,0 +1,2510 @@
+{
+ "about": {
+  "python": "3.13",
+  "fields": [
+   "claim_number",
+   "member_id",
+   "letter_date",
+   "service_date",
+   "billed_amount",
+   "denied_amount",
+   "appeal_deadline",
+   "denial_reason"
+  ],
+  "recording": {
+   "model": "Qwen3-1.7B-Q8_0.gguf",
+   "model_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+   "llama_cpp": "version: 1.2.0-dev (build 13665, commit 868803eb5)",
+   "machine": "arm64 Darwin, 4 letters at a time",
+   "recorded": "2026-12-24",
+   "load_average": 5.8,
+   "letters": 150,
+   "seconds": 268.2
+  },
+  "note": "Accuracy comes from recorded answers, so it does not depend on the machine that runs this file."
+ },
+ "accept_at": 0.97,
+ "sets": {
+  "seen": {
+   "letters": 120,
+   "layouts": 3,
+   "smallest_honest_review_share": 0.0531,
+   "modes": {
+    "rules": {
+     "fields": 960,
+     "stated": 909,
+     "proposed": 897,
+     "right": 894,
+     "precision": 0.9967,
+     "recall": 0.9835,
+     "accepted": 892,
+     "accepted_wrong": 1,
+     "review_share": 0.0708,
+     "accepted_error": 0.0011,
+     "right_place": 1.0,
+     "precision_95": [
+      0.9922,
+      1.0
+     ],
+     "recall_95": [
+      0.9757,
+      0.9912
+     ],
+     "review_share_95": [
+      0.0563,
+      0.0854
+     ],
+     "accepted_error_95": [
+      0.0002,
+      0.0063
+     ],
+     "by_field": {
+      "claim_number": {
+       "fields": 120,
+       "stated": 114,
+       "proposed": 114,
+       "right": 114,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 114,
+       "accepted_wrong": 0,
+       "review_share": 0.05,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "member_id": {
+       "fields": 120,
+       "stated": 113,
+       "proposed": 113,
+       "right": 113,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 113,
+       "accepted_wrong": 0,
+       "review_share": 0.0583,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "letter_date": {
+       "fields": 120,
+       "stated": 119,
+       "proposed": 119,
+       "right": 119,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 119,
+       "accepted_wrong": 0,
+       "review_share": 0.0083,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "service_date": {
+       "fields": 120,
+       "stated": 116,
+       "proposed": 116,
+       "right": 116,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 116,
+       "accepted_wrong": 0,
+       "review_share": 0.0333,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "billed_amount": {
+       "fields": 120,
+       "stated": 113,
+       "proposed": 113,
+       "right": 113,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 110,
+       "accepted_wrong": 0,
+       "review_share": 0.0833,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "denied_amount": {
+       "fields": 120,
+       "stated": 108,
+       "proposed": 110,
+       "right": 107,
+       "precision": 0.9727,
+       "recall": 0.9907,
+       "accepted": 108,
+       "accepted_wrong": 1,
+       "review_share": 0.1,
+       "accepted_error": 0.0093,
+       "right_place": 1.0
+      },
+      "appeal_deadline": {
+       "fields": 120,
+       "stated": 106,
+       "proposed": 105,
+       "right": 105,
+       "precision": 1.0,
+       "recall": 0.9906,
+       "accepted": 105,
+       "accepted_wrong": 0,
+       "review_share": 0.125,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "denial_reason": {
+       "fields": 120,
+       "stated": 120,
+       "proposed": 107,
+       "right": 107,
+       "precision": 1.0,
+       "recall": 0.8917,
+       "accepted": 107,
+       "accepted_wrong": 0,
+       "review_share": 0.1083,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_layout": {
+      "header-block": {
+       "fields": 320,
+       "stated": 305,
+       "proposed": 299,
+       "right": 299,
+       "precision": 1.0,
+       "recall": 0.9803,
+       "accepted": 299,
+       "accepted_wrong": 0,
+       "review_share": 0.0656,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "narrative": {
+       "fields": 320,
+       "stated": 302,
+       "proposed": 298,
+       "right": 298,
+       "precision": 1.0,
+       "recall": 0.9868,
+       "accepted": 298,
+       "accepted_wrong": 0,
+       "review_share": 0.0688,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "notice-table": {
+       "fields": 320,
+       "stated": 302,
+       "proposed": 300,
+       "right": 297,
+       "precision": 0.99,
+       "recall": 0.9834,
+       "accepted": 295,
+       "accepted_wrong": 1,
+       "review_share": 0.0781,
+       "accepted_error": 0.0034,
+       "right_place": 1.0
+      }
+     },
+     "by_scanned": {
+      "True": {
+       "fields": 472,
+       "stated": 437,
+       "proposed": 429,
+       "right": 428,
+       "precision": 0.9977,
+       "recall": 0.9794,
+       "accepted": 426,
+       "accepted_wrong": 0,
+       "review_share": 0.0975,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "False": {
+       "fields": 488,
+       "stated": 472,
+       "proposed": 468,
+       "right": 466,
+       "precision": 0.9957,
+       "recall": 0.9873,
+       "accepted": 466,
+       "accepted_wrong": 1,
+       "review_share": 0.0451,
+       "accepted_error": 0.0021,
+       "right_place": 1.0
+      }
+     },
+     "by_state": {
+      "stated": {
+       "fields": 909,
+       "stated": 909,
+       "proposed": 894,
+       "right": 894,
+       "precision": 1.0,
+       "recall": 0.9835,
+       "accepted": 891,
+       "accepted_wrong": 0,
+       "review_share": 0.0198,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "unreadable": {
+       "fields": 19,
+       "stated": 0,
+       "proposed": 0,
+       "right": 0,
+       "precision": null,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "missing": {
+       "fields": 18,
+       "stated": 0,
+       "proposed": 0,
+       "right": 0,
+       "precision": null,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "contradictory": {
+       "fields": 14,
+       "stated": 0,
+       "proposed": 3,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 1,
+       "accepted_wrong": 1,
+       "review_share": 0.9286,
+       "accepted_error": 1.0,
+       "right_place": null
+      }
+     },
+     "trade_off": [
+      {
+       "threshold": 0.9971,
+       "review_share": 0.6458,
+       "error": 0.0,
+       "wrong": 0,
+       "accepted": 340
+      },
+      {
+       "threshold": 0.9956,
+       "review_share": 0.4094,
+       "error": 0.0,
+       "wrong": 0,
+       "accepted": 567
+      },
+      {
+       "threshold": 0.9954,
+       "review_share": 0.1823,
+       "error": 0.0013,
+       "wrong": 1,
+       "accepted": 785
+      },
+      {
+       "threshold": 0.9909,
+       "review_share": 0.0708,
+       "error": 0.0011,
+       "wrong": 1,
+       "accepted": 892
+      },
+      {
+       "threshold": 0.5,
+       "review_share": 0.0656,
+       "error": 0.0033,
+       "wrong": 3,
+       "accepted": 897
+      }
+     ],
+     "calibration": {
+      "fields": 897,
+      "groups": [
+       {
+        "from": 0.5,
+        "to": 0.8,
+        "fields": 5,
+        "promised": 0.5,
+        "actual": 0.6
+       },
+       {
+        "from": 0.97,
+        "to": 1,
+        "fields": 892,
+        "promised": 0.9956,
+        "actual": 0.9989
+       }
+      ],
+      "expected_gap": 0.0039,
+      "brier": 0.0025
+     }
+    },
+    "model": {
+     "fields": 960,
+     "stated": 909,
+     "proposed": 922,
+     "right": 871,
+     "precision": 0.9447,
+     "recall": 0.9582,
+     "accepted": 574,
+     "accepted_wrong": 9,
+     "review_share": 0.4021,
+     "accepted_error": 0.0157,
+     "right_place": 1.0,
+     "precision_95": [
+      0.93,
+      0.9584
+     ],
+     "recall_95": [
+      0.9464,
+      0.9695
+     ],
+     "review_share_95": [
+      0.3927,
+      0.4115
+     ],
+     "accepted_error_95": [
+      0.0083,
+      0.0295
+     ],
+     "by_field": {
+      "claim_number": {
+       "fields": 120,
+       "stated": 114,
+       "proposed": 118,
+       "right": 114,
+       "precision": 0.9661,
+       "recall": 1.0,
+       "accepted": 118,
+       "accepted_wrong": 4,
+       "review_share": 0.0167,
+       "accepted_error": 0.0339,
+       "right_place": 1.0
+      },
+      "member_id": {
+       "fields": 120,
+       "stated": 113,
+       "proposed": 113,
+       "right": 113,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 113,
+       "accepted_wrong": 0,
+       "review_share": 0.0583,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "letter_date": {
+       "fields": 120,
+       "stated": 119,
+       "proposed": 119,
+       "right": 119,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 119,
+       "accepted_wrong": 0,
+       "review_share": 0.0083,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "service_date": {
+       "fields": 120,
+       "stated": 116,
+       "proposed": 116,
+       "right": 116,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 116,
+       "accepted_wrong": 0,
+       "review_share": 0.0333,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "billed_amount": {
+       "fields": 120,
+       "stated": 113,
+       "proposed": 113,
+       "right": 111,
+       "precision": 0.9823,
+       "recall": 0.9823,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "denied_amount": {
+       "fields": 120,
+       "stated": 108,
+       "proposed": 112,
+       "right": 107,
+       "precision": 0.9554,
+       "recall": 0.9907,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "appeal_deadline": {
+       "fields": 120,
+       "stated": 106,
+       "proposed": 112,
+       "right": 105,
+       "precision": 0.9375,
+       "recall": 0.9906,
+       "accepted": 108,
+       "accepted_wrong": 5,
+       "review_share": 0.1,
+       "accepted_error": 0.0463,
+       "right_place": 1.0
+      },
+      "denial_reason": {
+       "fields": 120,
+       "stated": 120,
+       "proposed": 119,
+       "right": 86,
+       "precision": 0.7227,
+       "recall": 0.7167,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      }
+     },
+     "by_layout": {
+      "header-block": {
+       "fields": 320,
+       "stated": 305,
+       "proposed": 307,
+       "right": 291,
+       "precision": 0.9479,
+       "recall": 0.9541,
+       "accepted": 191,
+       "accepted_wrong": 2,
+       "review_share": 0.4031,
+       "accepted_error": 0.0105,
+       "right_place": 1.0
+      },
+      "narrative": {
+       "fields": 320,
+       "stated": 302,
+       "proposed": 304,
+       "right": 288,
+       "precision": 0.9474,
+       "recall": 0.9536,
+       "accepted": 192,
+       "accepted_wrong": 2,
+       "review_share": 0.4,
+       "accepted_error": 0.0104,
+       "right_place": 1.0
+      },
+      "notice-table": {
+       "fields": 320,
+       "stated": 302,
+       "proposed": 311,
+       "right": 292,
+       "precision": 0.9389,
+       "recall": 0.9669,
+       "accepted": 191,
+       "accepted_wrong": 5,
+       "review_share": 0.4031,
+       "accepted_error": 0.0262,
+       "right_place": 1.0
+      }
+     },
+     "by_scanned": {
+      "True": {
+       "fields": 472,
+       "stated": 437,
+       "proposed": 441,
+       "right": 414,
+       "precision": 0.9388,
+       "recall": 0.9474,
+       "accepted": 275,
+       "accepted_wrong": 4,
+       "review_share": 0.4174,
+       "accepted_error": 0.0145,
+       "right_place": 1.0
+      },
+      "False": {
+       "fields": 488,
+       "stated": 472,
+       "proposed": 481,
+       "right": 457,
+       "precision": 0.9501,
+       "recall": 0.9682,
+       "accepted": 299,
+       "accepted_wrong": 5,
+       "review_share": 0.3873,
+       "accepted_error": 0.0167,
+       "right_place": 1.0
+      }
+     },
+     "by_state": {
+      "stated": {
+       "fields": 909,
+       "stated": 909,
+       "proposed": 904,
+       "right": 871,
+       "precision": 0.9635,
+       "recall": 0.9582,
+       "accepted": 565,
+       "accepted_wrong": 0,
+       "review_share": 0.3784,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "unreadable": {
+       "fields": 19,
+       "stated": 0,
+       "proposed": 0,
+       "right": 0,
+       "precision": null,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "missing": {
+       "fields": 18,
+       "stated": 0,
+       "proposed": 4,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 1,
+       "accepted_wrong": 1,
+       "review_share": 0.9444,
+       "accepted_error": 1.0,
+       "right_place": null
+      },
+      "contradictory": {
+       "fields": 14,
+       "stated": 0,
+       "proposed": 14,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 8,
+       "accepted_wrong": 8,
+       "review_share": 0.4286,
+       "accepted_error": 1.0,
+       "right_place": null
+      }
+     },
+     "trade_off": [
+      {
+       "threshold": 0.9971,
+       "review_share": 0.6427,
+       "error": 0.0146,
+       "wrong": 5,
+       "accepted": 343
+      },
+      {
+       "threshold": 0.974,
+       "review_share": 0.4021,
+       "error": 0.0157,
+       "wrong": 9,
+       "accepted": 574
+      },
+      {
+       "threshold": 0.9442,
+       "review_share": 0.1979,
+       "error": 0.0208,
+       "wrong": 16,
+       "accepted": 770
+      },
+      {
+       "threshold": 0.8738,
+       "review_share": 0.0917,
+       "error": 0.0401,
+       "wrong": 35,
+       "accepted": 872
+      },
+      {
+       "threshold": 0.8333,
+       "review_share": 0.0615,
+       "error": 0.0388,
+       "wrong": 35,
+       "accepted": 901
+      },
+      {
+       "threshold": 0.6667,
+       "review_share": 0.0573,
+       "error": 0.0409,
+       "wrong": 37,
+       "accepted": 905
+      },
+      {
+       "threshold": 0.1579,
+       "review_share": 0.0396,
+       "error": 0.0553,
+       "wrong": 51,
+       "accepted": 922
+      }
+     ],
+     "calibration": {
+      "fields": 922,
+      "groups": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "fields": 17,
+        "promised": 0.1579,
+        "actual": 0.1765
+       },
+       {
+        "from": 0.5,
+        "to": 0.8,
+        "fields": 4,
+        "promised": 0.6667,
+        "actual": 0.5
+       },
+       {
+        "from": 0.8,
+        "to": 0.9,
+        "fields": 131,
+        "promised": 0.8648,
+        "actual": 0.855
+       },
+       {
+        "from": 0.9,
+        "to": 0.95,
+        "fields": 196,
+        "promised": 0.9442,
+        "actual": 0.9643
+       },
+       {
+        "from": 0.97,
+        "to": 1,
+        "fields": 574,
+        "promised": 0.9878,
+        "actual": 0.9843
+       }
+      ],
+      "expected_gap": 0.0089,
+      "brier": 0.039
+     }
+    },
+    "both": {
+     "fields": 960,
+     "stated": 909,
+     "proposed": 915,
+     "right": 895,
+     "precision": 0.9781,
+     "recall": 0.9846,
+     "accepted": 834,
+     "accepted_wrong": 1,
+     "review_share": 0.1313,
+     "accepted_error": 0.0012,
+     "right_place": 1.0,
+     "precision_95": [
+      0.9678,
+      0.987
+     ],
+     "recall_95": [
+      0.9768,
+      0.9923
+     ],
+     "review_share_95": [
+      0.1104,
+      0.1521
+     ],
+     "accepted_error_95": [
+      0.0002,
+      0.0068
+     ],
+     "by_field": {
+      "claim_number": {
+       "fields": 120,
+       "stated": 114,
+       "proposed": 114,
+       "right": 114,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 114,
+       "accepted_wrong": 0,
+       "review_share": 0.05,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "member_id": {
+       "fields": 120,
+       "stated": 113,
+       "proposed": 113,
+       "right": 113,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 113,
+       "accepted_wrong": 0,
+       "review_share": 0.0583,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "letter_date": {
+       "fields": 120,
+       "stated": 119,
+       "proposed": 119,
+       "right": 119,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 119,
+       "accepted_wrong": 0,
+       "review_share": 0.0083,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "service_date": {
+       "fields": 120,
+       "stated": 116,
+       "proposed": 116,
+       "right": 116,
+       "precision": 1.0,
+       "recall": 1.0,
+       "accepted": 116,
+       "accepted_wrong": 0,
+       "review_share": 0.0333,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "billed_amount": {
+       "fields": 120,
+       "stated": 113,
+       "proposed": 115,
+       "right": 113,
+       "precision": 0.9826,
+       "recall": 1.0,
+       "accepted": 80,
+       "accepted_wrong": 0,
+       "review_share": 0.3333,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "denied_amount": {
+       "fields": 120,
+       "stated": 108,
+       "proposed": 111,
+       "right": 108,
+       "precision": 0.973,
+       "recall": 1.0,
+       "accepted": 106,
+       "accepted_wrong": 1,
+       "review_share": 0.1167,
+       "accepted_error": 0.0094,
+       "right_place": 1.0
+      },
+      "appeal_deadline": {
+       "fields": 120,
+       "stated": 106,
+       "proposed": 107,
+       "right": 105,
+       "precision": 0.9813,
+       "recall": 0.9906,
+       "accepted": 103,
+       "accepted_wrong": 0,
+       "review_share": 0.1417,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "denial_reason": {
+       "fields": 120,
+       "stated": 120,
+       "proposed": 120,
+       "right": 107,
+       "precision": 0.8917,
+       "recall": 0.8917,
+       "accepted": 83,
+       "accepted_wrong": 0,
+       "review_share": 0.3083,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_layout": {
+      "header-block": {
+       "fields": 320,
+       "stated": 305,
+       "proposed": 305,
+       "right": 299,
+       "precision": 0.9803,
+       "recall": 0.9803,
+       "accepted": 289,
+       "accepted_wrong": 0,
+       "review_share": 0.0969,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "narrative": {
+       "fields": 320,
+       "stated": 302,
+       "proposed": 303,
+       "right": 298,
+       "precision": 0.9835,
+       "recall": 0.9868,
+       "accepted": 273,
+       "accepted_wrong": 0,
+       "review_share": 0.1469,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "notice-table": {
+       "fields": 320,
+       "stated": 302,
+       "proposed": 307,
+       "right": 298,
+       "precision": 0.9707,
+       "recall": 0.9868,
+       "accepted": 272,
+       "accepted_wrong": 1,
+       "review_share": 0.15,
+       "accepted_error": 0.0037,
+       "right_place": 1.0
+      }
+     },
+     "by_scanned": {
+      "True": {
+       "fields": 472,
+       "stated": 437,
+       "proposed": 439,
+       "right": 429,
+       "precision": 0.9772,
+       "recall": 0.9817,
+       "accepted": 394,
+       "accepted_wrong": 0,
+       "review_share": 0.1653,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "False": {
+       "fields": 488,
+       "stated": 472,
+       "proposed": 476,
+       "right": 466,
+       "precision": 0.979,
+       "recall": 0.9873,
+       "accepted": 440,
+       "accepted_wrong": 1,
+       "review_share": 0.0984,
+       "accepted_error": 0.0023,
+       "right_place": 1.0
+      }
+     },
+     "by_state": {
+      "stated": {
+       "fields": 909,
+       "stated": 909,
+       "proposed": 908,
+       "right": 895,
+       "precision": 0.9857,
+       "recall": 0.9846,
+       "accepted": 833,
+       "accepted_wrong": 0,
+       "review_share": 0.0836,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "unreadable": {
+       "fields": 19,
+       "stated": 0,
+       "proposed": 0,
+       "right": 0,
+       "precision": null,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "missing": {
+       "fields": 18,
+       "stated": 0,
+       "proposed": 4,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "contradictory": {
+       "fields": 14,
+       "stated": 0,
+       "proposed": 3,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 1,
+       "accepted_wrong": 1,
+       "review_share": 0.9286,
+       "accepted_error": 1.0,
+       "right_place": null
+      }
+     },
+     "trade_off": [
+      {
+       "threshold": 0.9971,
+       "review_share": 0.6479,
+       "error": 0.0,
+       "wrong": 0,
+       "accepted": 338
+      },
+      {
+       "threshold": 0.9956,
+       "review_share": 0.4115,
+       "error": 0.0,
+       "wrong": 0,
+       "accepted": 565
+      },
+      {
+       "threshold": 0.9947,
+       "review_share": 0.2177,
+       "error": 0.0013,
+       "wrong": 1,
+       "accepted": 751
+      },
+      {
+       "threshold": 0.989,
+       "review_share": 0.1313,
+       "error": 0.0012,
+       "wrong": 1,
+       "accepted": 834
+      },
+      {
+       "threshold": 0.9667,
+       "review_share": 0.101,
+       "error": 0.0012,
+       "wrong": 1,
+       "accepted": 863
+      },
+      {
+       "threshold": 0.75,
+       "review_share": 0.0969,
+       "error": 0.0012,
+       "wrong": 1,
+       "accepted": 867
+      },
+      {
+       "threshold": 0.6667,
+       "review_share": 0.0917,
+       "error": 0.0011,
+       "wrong": 1,
+       "accepted": 872
+      },
+      {
+       "threshold": 0.5,
+       "review_share": 0.0896,
+       "error": 0.0034,
+       "wrong": 3,
+       "accepted": 874
+      },
+      {
+       "threshold": 0.3333,
+       "review_share": 0.0792,
+       "error": 0.0113,
+       "wrong": 10,
+       "accepted": 884
+      },
+      {
+       "threshold": 0.1667,
+       "review_share": 0.076,
+       "error": 0.0135,
+       "wrong": 12,
+       "accepted": 887
+      },
+      {
+       "threshold": 0.0769,
+       "review_share": 0.0677,
+       "error": 0.0223,
+       "wrong": 20,
+       "accepted": 895
+      }
+     ],
+     "calibration": {
+      "fields": 895,
+      "groups": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "fields": 21,
+        "promised": 0.2118,
+        "actual": 0.1905
+       },
+       {
+        "from": 0.5,
+        "to": 0.8,
+        "fields": 11,
+        "promised": 0.6667,
+        "actual": 0.8182
+       },
+       {
+        "from": 0.95,
+        "to": 0.97,
+        "fields": 29,
+        "promised": 0.9667,
+        "actual": 1.0
+       },
+       {
+        "from": 0.97,
+        "to": 1,
+        "fields": 834,
+        "promised": 0.9953,
+        "actual": 0.9988
+       }
+      ],
+      "expected_gap": 0.0067,
+      "brier": 0.0059
+     }
+    }
+   },
+   "both_with_door_check": {
+    "fields": 960,
+    "stated": 909,
+    "proposed": 915,
+    "right": 895,
+    "precision": 0.9781,
+    "recall": 0.9846,
+    "accepted": 834,
+    "accepted_wrong": 1,
+    "review_share": 0.1313,
+    "accepted_error": 0.0012,
+    "right_place": 1.0
+   },
+   "both_against_rules": {
+    "right_fields": {
+     "difference": 1,
+     "letters_that_differ": 1,
+     "p": 1.0
+    },
+    "accepted_wrong": {
+     "difference": 0,
+     "letters_that_differ": 0,
+     "p": 1.0
+    },
+    "accepted": {
+     "difference": -58,
+     "letters_that_differ": 48,
+     "p": 0.0001
+    }
+   },
+   "both_against_model": {
+    "right_fields": {
+     "difference": 24,
+     "letters_that_differ": 23,
+     "p": 0.0001
+    },
+    "accepted_wrong": {
+     "difference": -8,
+     "letters_that_differ": 10,
+     "p": 0.0216
+    },
+    "accepted": {
+     "difference": 260,
+     "letters_that_differ": 117,
+     "p": 0.0001
+    }
+   },
+   "accepted_wrong": [
+    {
+     "letter": "seen-notice-table-28",
+     "field": "denied_amount",
+     "state": "contradictory",
+     "signs": "money|labelled|sure"
+    }
+   ]
+  },
+  "unseen": {
+   "letters": 150,
+   "layouts": 5,
+   "smallest_honest_review_share": 0.05,
+   "modes": {
+    "rules": {
+     "fields": 1200,
+     "stated": 1140,
+     "proposed": 336,
+     "right": 298,
+     "precision": 0.8869,
+     "recall": 0.2614,
+     "accepted": 214,
+     "accepted_wrong": 3,
+     "review_share": 0.8217,
+     "accepted_error": 0.014,
+     "right_place": 1.0,
+     "precision_95": [
+      0.8511,
+      0.9176
+     ],
+     "recall_95": [
+      0.246,
+      0.2768
+     ],
+     "review_share_95": [
+      0.8042,
+      0.84
+     ],
+     "accepted_error_95": [
+      0.0048,
+      0.0404
+     ],
+     "by_field": {
+      "claim_number": {
+       "fields": 150,
+       "stated": 139,
+       "proposed": 115,
+       "right": 109,
+       "precision": 0.9478,
+       "recall": 0.7842,
+       "accepted": 109,
+       "accepted_wrong": 0,
+       "review_share": 0.2733,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "member_id": {
+       "fields": 150,
+       "stated": 145,
+       "proposed": 88,
+       "right": 85,
+       "precision": 0.9659,
+       "recall": 0.5862,
+       "accepted": 85,
+       "accepted_wrong": 3,
+       "review_share": 0.4333,
+       "accepted_error": 0.0353,
+       "right_place": 1.0
+      },
+      "letter_date": {
+       "fields": 150,
+       "stated": 147,
+       "proposed": 27,
+       "right": 26,
+       "precision": 0.963,
+       "recall": 0.1769,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "service_date": {
+       "fields": 150,
+       "stated": 145,
+       "proposed": 27,
+       "right": 27,
+       "precision": 1.0,
+       "recall": 0.1862,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "billed_amount": {
+       "fields": 150,
+       "stated": 136,
+       "proposed": 2,
+       "right": 2,
+       "precision": 1.0,
+       "recall": 0.0147,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "denied_amount": {
+       "fields": 150,
+       "stated": 141,
+       "proposed": 29,
+       "right": 29,
+       "precision": 1.0,
+       "recall": 0.2057,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "appeal_deadline": {
+       "fields": 150,
+       "stated": 137,
+       "proposed": 28,
+       "right": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "denial_reason": {
+       "fields": 150,
+       "stated": 150,
+       "proposed": 20,
+       "right": 20,
+       "precision": 1.0,
+       "recall": 0.1333,
+       "accepted": 20,
+       "accepted_wrong": 0,
+       "review_share": 0.8667,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_layout": {
+      "notice_table": {
+       "fields": 240,
+       "stated": 231,
+       "proposed": 62,
+       "right": 32,
+       "precision": 0.5161,
+       "recall": 0.1385,
+       "accepted": 32,
+       "accepted_wrong": 0,
+       "review_share": 0.8667,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "two_columns": {
+       "fields": 240,
+       "stated": 227,
+       "proposed": 91,
+       "right": 86,
+       "precision": 0.9451,
+       "recall": 0.3789,
+       "accepted": 62,
+       "accepted_wrong": 3,
+       "review_share": 0.7417,
+       "accepted_error": 0.0484,
+       "right_place": 1.0
+      },
+      "brief_note": {
+       "fields": 240,
+       "stated": 228,
+       "proposed": 66,
+       "right": 63,
+       "precision": 0.9545,
+       "recall": 0.2763,
+       "accepted": 59,
+       "accepted_wrong": 0,
+       "review_share": 0.7542,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "long_letter": {
+       "fields": 240,
+       "stated": 229,
+       "proposed": 58,
+       "right": 58,
+       "precision": 1.0,
+       "recall": 0.2533,
+       "accepted": 2,
+       "accepted_wrong": 0,
+       "review_share": 0.9917,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "questions": {
+       "fields": 240,
+       "stated": 225,
+       "proposed": 59,
+       "right": 59,
+       "precision": 1.0,
+       "recall": 0.2622,
+       "accepted": 59,
+       "accepted_wrong": 0,
+       "review_share": 0.7542,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_scanned": {
+      "False": {
+       "fields": 648,
+       "stated": 627,
+       "proposed": 186,
+       "right": 160,
+       "precision": 0.8602,
+       "recall": 0.2552,
+       "accepted": 107,
+       "accepted_wrong": 3,
+       "review_share": 0.8349,
+       "accepted_error": 0.028,
+       "right_place": 1.0
+      },
+      "True": {
+       "fields": 552,
+       "stated": 513,
+       "proposed": 150,
+       "right": 138,
+       "precision": 0.92,
+       "recall": 0.269,
+       "accepted": 107,
+       "accepted_wrong": 0,
+       "review_share": 0.8062,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_state": {
+      "stated": {
+       "fields": 1140,
+       "stated": 1140,
+       "proposed": 325,
+       "right": 298,
+       "precision": 0.9169,
+       "recall": 0.2614,
+       "accepted": 211,
+       "accepted_wrong": 0,
+       "review_share": 0.8149,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "missing": {
+       "fields": 20,
+       "stated": 0,
+       "proposed": 1,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "contradictory": {
+       "fields": 22,
+       "stated": 0,
+       "proposed": 10,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 3,
+       "accepted_wrong": 3,
+       "review_share": 0.8636,
+       "accepted_error": 1.0,
+       "right_place": null
+      },
+      "unreadable": {
+       "fields": 18,
+       "stated": 0,
+       "proposed": 0,
+       "right": 0,
+       "precision": null,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      }
+     },
+     "trade_off": [
+      {
+       "threshold": 0.9956,
+       "review_share": 0.8383,
+       "error": 0.0155,
+       "wrong": 3,
+       "accepted": 194
+      },
+      {
+       "threshold": 0.9909,
+       "review_share": 0.8217,
+       "error": 0.014,
+       "wrong": 3,
+       "accepted": 214
+      },
+      {
+       "threshold": 0.5,
+       "review_share": 0.72,
+       "error": 0.1131,
+       "wrong": 38,
+       "accepted": 336
+      }
+     ],
+     "calibration": {
+      "fields": 336,
+      "groups": [
+       {
+        "from": 0.5,
+        "to": 0.8,
+        "fields": 122,
+        "promised": 0.5,
+        "actual": 0.7131
+       },
+       {
+        "from": 0.97,
+        "to": 1,
+        "fields": 214,
+        "promised": 0.9951,
+        "actual": 0.986
+       }
+      ],
+      "expected_gap": 0.0832,
+      "brier": 0.0996
+     }
+    },
+    "model": {
+     "fields": 1200,
+     "stated": 1140,
+     "proposed": 1126,
+     "right": 1059,
+     "precision": 0.9405,
+     "recall": 0.9289,
+     "accepted": 711,
+     "accepted_wrong": 15,
+     "review_share": 0.4075,
+     "accepted_error": 0.0211,
+     "right_place": 1.0,
+     "precision_95": [
+      0.9277,
+      0.9528
+     ],
+     "recall_95": [
+      0.9152,
+      0.9428
+     ],
+     "review_share_95": [
+      0.3967,
+      0.4192
+     ],
+     "accepted_error_95": [
+      0.0128,
+      0.0345
+     ],
+     "by_field": {
+      "claim_number": {
+       "fields": 150,
+       "stated": 139,
+       "proposed": 147,
+       "right": 137,
+       "precision": 0.932,
+       "recall": 0.9856,
+       "accepted": 145,
+       "accepted_wrong": 10,
+       "review_share": 0.0333,
+       "accepted_error": 0.069,
+       "right_place": 1.0
+      },
+      "member_id": {
+       "fields": 150,
+       "stated": 145,
+       "proposed": 148,
+       "right": 145,
+       "precision": 0.9797,
+       "recall": 1.0,
+       "accepted": 147,
+       "accepted_wrong": 3,
+       "review_share": 0.02,
+       "accepted_error": 0.0204,
+       "right_place": 1.0
+      },
+      "letter_date": {
+       "fields": 150,
+       "stated": 147,
+       "proposed": 141,
+       "right": 140,
+       "precision": 0.9929,
+       "recall": 0.9524,
+       "accepted": 140,
+       "accepted_wrong": 0,
+       "review_share": 0.0667,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "service_date": {
+       "fields": 150,
+       "stated": 145,
+       "proposed": 145,
+       "right": 144,
+       "precision": 0.9931,
+       "recall": 0.9931,
+       "accepted": 145,
+       "accepted_wrong": 1,
+       "review_share": 0.0333,
+       "accepted_error": 0.0069,
+       "right_place": 1.0
+      },
+      "billed_amount": {
+       "fields": 150,
+       "stated": 136,
+       "proposed": 144,
+       "right": 136,
+       "precision": 0.9444,
+       "recall": 1.0,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "denied_amount": {
+       "fields": 150,
+       "stated": 141,
+       "proposed": 144,
+       "right": 140,
+       "precision": 0.9722,
+       "recall": 0.9929,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "appeal_deadline": {
+       "fields": 150,
+       "stated": 137,
+       "proposed": 134,
+       "right": 133,
+       "precision": 0.9925,
+       "recall": 0.9708,
+       "accepted": 134,
+       "accepted_wrong": 1,
+       "review_share": 0.1067,
+       "accepted_error": 0.0075,
+       "right_place": 1.0
+      },
+      "denial_reason": {
+       "fields": 150,
+       "stated": 150,
+       "proposed": 123,
+       "right": 84,
+       "precision": 0.6829,
+       "recall": 0.56,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      }
+     },
+     "by_layout": {
+      "notice_table": {
+       "fields": 240,
+       "stated": 231,
+       "proposed": 231,
+       "right": 212,
+       "precision": 0.9177,
+       "recall": 0.9177,
+       "accepted": 144,
+       "accepted_wrong": 2,
+       "review_share": 0.4,
+       "accepted_error": 0.0139,
+       "right_place": 1.0
+      },
+      "two_columns": {
+       "fields": 240,
+       "stated": 227,
+       "proposed": 221,
+       "right": 209,
+       "precision": 0.9457,
+       "recall": 0.9207,
+       "accepted": 140,
+       "accepted_wrong": 4,
+       "review_share": 0.4167,
+       "accepted_error": 0.0286,
+       "right_place": 1.0
+      },
+      "brief_note": {
+       "fields": 240,
+       "stated": 228,
+       "proposed": 223,
+       "right": 213,
+       "precision": 0.9552,
+       "recall": 0.9342,
+       "accepted": 144,
+       "accepted_wrong": 4,
+       "review_share": 0.4,
+       "accepted_error": 0.0278,
+       "right_place": 1.0
+      },
+      "long_letter": {
+       "fields": 240,
+       "stated": 229,
+       "proposed": 229,
+       "right": 212,
+       "precision": 0.9258,
+       "recall": 0.9258,
+       "accepted": 143,
+       "accepted_wrong": 5,
+       "review_share": 0.4042,
+       "accepted_error": 0.035,
+       "right_place": 1.0
+      },
+      "questions": {
+       "fields": 240,
+       "stated": 225,
+       "proposed": 222,
+       "right": 213,
+       "precision": 0.9595,
+       "recall": 0.9467,
+       "accepted": 140,
+       "accepted_wrong": 0,
+       "review_share": 0.4167,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_scanned": {
+      "False": {
+       "fields": 648,
+       "stated": 627,
+       "proposed": 639,
+       "right": 600,
+       "precision": 0.939,
+       "recall": 0.9569,
+       "accepted": 400,
+       "accepted_wrong": 11,
+       "review_share": 0.3827,
+       "accepted_error": 0.0275,
+       "right_place": 1.0
+      },
+      "True": {
+       "fields": 552,
+       "stated": 513,
+       "proposed": 487,
+       "right": 459,
+       "precision": 0.9425,
+       "recall": 0.8947,
+       "accepted": 311,
+       "accepted_wrong": 4,
+       "review_share": 0.4366,
+       "accepted_error": 0.0129,
+       "right_place": 1.0
+      }
+     },
+     "by_state": {
+      "stated": {
+       "fields": 1140,
+       "stated": 1140,
+       "proposed": 1098,
+       "right": 1059,
+       "precision": 0.9645,
+       "recall": 0.9289,
+       "accepted": 696,
+       "accepted_wrong": 0,
+       "review_share": 0.3895,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "missing": {
+       "fields": 20,
+       "stated": 0,
+       "proposed": 5,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "contradictory": {
+       "fields": 22,
+       "stated": 0,
+       "proposed": 22,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 15,
+       "accepted_wrong": 15,
+       "review_share": 0.3182,
+       "accepted_error": 1.0,
+       "right_place": null
+      },
+      "unreadable": {
+       "fields": 18,
+       "stated": 0,
+       "proposed": 1,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      }
+     },
+     "trade_off": [
+      {
+       "threshold": 0.9971,
+       "review_share": 0.6508,
+       "error": 0.0048,
+       "wrong": 2,
+       "accepted": 419
+      },
+      {
+       "threshold": 0.974,
+       "review_share": 0.4075,
+       "error": 0.0211,
+       "wrong": 15,
+       "accepted": 711
+      },
+      {
+       "threshold": 0.9442,
+       "review_share": 0.21,
+       "error": 0.0232,
+       "wrong": 22,
+       "accepted": 948
+      },
+      {
+       "threshold": 0.8738,
+       "review_share": 0.1167,
+       "error": 0.0519,
+       "wrong": 55,
+       "accepted": 1060
+      },
+      {
+       "threshold": 0.8333,
+       "review_share": 0.0742,
+       "error": 0.054,
+       "wrong": 60,
+       "accepted": 1111
+      },
+      {
+       "threshold": 0.6667,
+       "review_share": 0.0733,
+       "error": 0.0549,
+       "wrong": 61,
+       "accepted": 1112
+      },
+      {
+       "threshold": 0.5,
+       "review_share": 0.0708,
+       "error": 0.0547,
+       "wrong": 61,
+       "accepted": 1115
+      },
+      {
+       "threshold": 0.1579,
+       "review_share": 0.0617,
+       "error": 0.0595,
+       "wrong": 67,
+       "accepted": 1126
+      }
+     ],
+     "calibration": {
+      "fields": 1126,
+      "groups": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "fields": 11,
+        "promised": 0.1579,
+        "actual": 0.4545
+       },
+       {
+        "from": 0.5,
+        "to": 0.8,
+        "fields": 4,
+        "promised": 0.5417,
+        "actual": 0.75
+       },
+       {
+        "from": 0.8,
+        "to": 0.9,
+        "fields": 163,
+        "promised": 0.8611,
+        "actual": 0.7669
+       },
+       {
+        "from": 0.9,
+        "to": 0.95,
+        "fields": 237,
+        "promised": 0.9442,
+        "actual": 0.9705
+       },
+       {
+        "from": 0.97,
+        "to": 1,
+        "fields": 711,
+        "promised": 0.9876,
+        "actual": 0.9789
+       }
+      ],
+      "expected_gap": 0.0283,
+      "brier": 0.0511
+     }
+    },
+    "both": {
+     "fields": 1200,
+     "stated": 1140,
+     "proposed": 1102,
+     "right": 1012,
+     "precision": 0.9183,
+     "recall": 0.8877,
+     "accepted": 203,
+     "accepted_wrong": 0,
+     "review_share": 0.8308,
+     "accepted_error": 0.0,
+     "right_place": 1.0,
+     "precision_95": [
+      0.902,
+      0.9333
+     ],
+     "recall_95": [
+      0.8709,
+      0.9039
+     ],
+     "review_share_95": [
+      0.8142,
+      0.8483
+     ],
+     "accepted_error_95": [
+      0.0,
+      0.0186
+     ],
+     "by_field": {
+      "claim_number": {
+       "fields": 150,
+       "stated": 139,
+       "proposed": 118,
+       "right": 112,
+       "precision": 0.9492,
+       "recall": 0.8058,
+       "accepted": 106,
+       "accepted_wrong": 0,
+       "review_share": 0.2933,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "member_id": {
+       "fields": 150,
+       "stated": 145,
+       "proposed": 148,
+       "right": 145,
+       "precision": 0.9797,
+       "recall": 1.0,
+       "accepted": 81,
+       "accepted_wrong": 0,
+       "review_share": 0.46,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "letter_date": {
+       "fields": 150,
+       "stated": 147,
+       "proposed": 141,
+       "right": 140,
+       "precision": 0.9929,
+       "recall": 0.9524,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "service_date": {
+       "fields": 150,
+       "stated": 145,
+       "proposed": 145,
+       "right": 144,
+       "precision": 0.9931,
+       "recall": 0.9931,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "billed_amount": {
+       "fields": 150,
+       "stated": 136,
+       "proposed": 144,
+       "right": 136,
+       "precision": 0.9444,
+       "recall": 1.0,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "denied_amount": {
+       "fields": 150,
+       "stated": 141,
+       "proposed": 145,
+       "right": 141,
+       "precision": 0.9724,
+       "recall": 1.0,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "appeal_deadline": {
+       "fields": 150,
+       "stated": 137,
+       "proposed": 135,
+       "right": 106,
+       "precision": 0.7852,
+       "recall": 0.7737,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "denial_reason": {
+       "fields": 150,
+       "stated": 150,
+       "proposed": 126,
+       "right": 88,
+       "precision": 0.6984,
+       "recall": 0.5867,
+       "accepted": 16,
+       "accepted_wrong": 0,
+       "review_share": 0.8933,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_layout": {
+      "notice_table": {
+       "fields": 240,
+       "stated": 231,
+       "proposed": 233,
+       "right": 187,
+       "precision": 0.8026,
+       "recall": 0.8095,
+       "accepted": 29,
+       "accepted_wrong": 0,
+       "review_share": 0.8792,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "two_columns": {
+       "fields": 240,
+       "stated": 227,
+       "proposed": 223,
+       "right": 211,
+       "precision": 0.9462,
+       "recall": 0.9295,
+       "accepted": 56,
+       "accepted_wrong": 0,
+       "review_share": 0.7667,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "brief_note": {
+       "fields": 240,
+       "stated": 228,
+       "proposed": 224,
+       "right": 214,
+       "precision": 0.9554,
+       "recall": 0.9386,
+       "accepted": 58,
+       "accepted_wrong": 0,
+       "review_share": 0.7583,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "long_letter": {
+       "fields": 240,
+       "stated": 229,
+       "proposed": 200,
+       "right": 187,
+       "precision": 0.935,
+       "recall": 0.8166,
+       "accepted": 2,
+       "accepted_wrong": 0,
+       "review_share": 0.9917,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "questions": {
+       "fields": 240,
+       "stated": 225,
+       "proposed": 222,
+       "right": 213,
+       "precision": 0.9595,
+       "recall": 0.9467,
+       "accepted": 58,
+       "accepted_wrong": 0,
+       "review_share": 0.7583,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_scanned": {
+      "False": {
+       "fields": 648,
+       "stated": 627,
+       "proposed": 619,
+       "right": 564,
+       "precision": 0.9111,
+       "recall": 0.8995,
+       "accepted": 103,
+       "accepted_wrong": 0,
+       "review_share": 0.841,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "True": {
+       "fields": 552,
+       "stated": 513,
+       "proposed": 483,
+       "right": 448,
+       "precision": 0.9275,
+       "recall": 0.8733,
+       "accepted": 100,
+       "accepted_wrong": 0,
+       "review_share": 0.8188,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      }
+     },
+     "by_state": {
+      "stated": {
+       "fields": 1140,
+       "stated": 1140,
+       "proposed": 1077,
+       "right": 1012,
+       "precision": 0.9396,
+       "recall": 0.8877,
+       "accepted": 203,
+       "accepted_wrong": 0,
+       "review_share": 0.8219,
+       "accepted_error": 0.0,
+       "right_place": 1.0
+      },
+      "missing": {
+       "fields": 20,
+       "stated": 0,
+       "proposed": 6,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "contradictory": {
+       "fields": 22,
+       "stated": 0,
+       "proposed": 18,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      },
+      "unreadable": {
+       "fields": 18,
+       "stated": 0,
+       "proposed": 1,
+       "right": 0,
+       "precision": 0.0,
+       "recall": null,
+       "accepted": 0,
+       "accepted_wrong": 0,
+       "review_share": 1.0,
+       "accepted_error": null,
+       "right_place": null
+      }
+     },
+     "trade_off": [
+      {
+       "threshold": 0.9956,
+       "review_share": 0.8442,
+       "error": 0.0,
+       "wrong": 0,
+       "accepted": 187
+      },
+      {
+       "threshold": 0.989,
+       "review_share": 0.8308,
+       "error": 0.0,
+       "wrong": 0,
+       "accepted": 203
+      },
+      {
+       "threshold": 0.75,
+       "review_share": 0.8283,
+       "error": 0.0,
+       "wrong": 0,
+       "accepted": 206
+      },
+      {
+       "threshold": 0.5,
+       "review_share": 0.4367,
+       "error": 0.0104,
+       "wrong": 7,
+       "accepted": 676
+      },
+      {
+       "threshold": 0.3333,
+       "review_share": 0.3342,
+       "error": 0.0488,
+       "wrong": 39,
+       "accepted": 799
+      },
+      {
+       "threshold": 0.1667,
+       "review_share": 0.1608,
+       "error": 0.0457,
+       "wrong": 46,
+       "accepted": 1007
+      },
+      {
+       "threshold": 0.1429,
+       "review_share": 0.1192,
+       "error": 0.0482,
+       "wrong": 51,
+       "accepted": 1057
+      },
+      {
+       "threshold": 0.0769,
+       "review_share": 0.11,
+       "error": 0.0534,
+       "wrong": 57,
+       "accepted": 1068
+      }
+     ],
+     "calibration": {
+      "fields": 1068,
+      "groups": [
+       {
+        "from": 0,
+        "to": 0.5,
+        "fields": 392,
+        "promised": 0.2134,
+        "actual": 0.8724
+       },
+       {
+        "from": 0.5,
+        "to": 0.8,
+        "fields": 473,
+        "promised": 0.5016,
+        "actual": 0.9852
+       },
+       {
+        "from": 0.97,
+        "to": 1,
+        "fields": 203,
+        "promised": 0.9951,
+        "actual": 1.0
+       }
+      ],
+      "expected_gap": 0.457,
+      "brier": 0.3174
+     }
+    }
+   },
+   "both_with_door_check": {
+    "fields": 1200,
+    "stated": 1140,
+    "proposed": 1102,
+    "right": 1012,
+    "precision": 0.9183,
+    "recall": 0.8877,
+    "accepted": 83,
+    "accepted_wrong": 0,
+    "review_share": 0.9308,
+    "accepted_error": 0.0,
+    "right_place": 1.0
+   },
+   "both_against_rules": {
+    "right_fields": {
+     "difference": 714,
+     "letters_that_differ": 150,
+     "p": 0.0001
+    },
+    "accepted_wrong": {
+     "difference": -3,
+     "letters_that_differ": 3,
+     "p": 0.2448
+    },
+    "accepted": {
+     "difference": -11,
+     "letters_that_differ": 11,
+     "p": 0.0011
+    }
+   },
+   "both_against_model": {
+    "right_fields": {
+     "difference": -47,
+     "letters_that_differ": 53,
+     "p": 0.0001
+    },
+    "accepted_wrong": {
+     "difference": -15,
+     "letters_that_differ": 15,
+     "p": 0.0001
+    },
+    "accepted": {
+     "difference": -508,
+     "letters_that_differ": 150,
+     "p": 0.0001
+    }
+   },
+   "accepted_wrong": []
+  }
+ },
+ "learn_from_reviews": {
+  "letters_checked": 50,
+  "letters_tested": 100,
+  "before": {
+   "fields": 800,
+   "stated": 766,
+   "proposed": 734,
+   "right": 680,
+   "precision": 0.9264,
+   "recall": 0.8877,
+   "accepted": 136,
+   "accepted_wrong": 0,
+   "review_share": 0.83,
+   "accepted_error": 0.0,
+   "right_place": 1.0,
+   "precision_95": [
+    0.9059,
+    0.9439
+   ],
+   "recall_95": [
+    0.8673,
+    0.9079
+   ],
+   "review_share_95": [
+    0.81,
+    0.85
+   ],
+   "accepted_error_95": [
+    0.0,
+    0.0275
+   ],
+   "calibration": {
+    "fields": 712,
+    "groups": [
+     {
+      "from": 0,
+      "to": 0.5,
+      "fields": 261,
+      "promised": 0.2121,
+      "actual": 0.8889
+     },
+     {
+      "from": 0.5,
+      "to": 0.8,
+      "fields": 315,
+      "promised": 0.5016,
+      "actual": 0.9905
+     },
+     {
+      "from": 0.97,
+      "to": 1,
+      "fields": 136,
+      "promised": 0.9951,
+      "actual": 1.0
+     }
+    ],
+    "expected_gap": 0.4653,
+    "brier": 0.3208
+   }
+  },
+  "after": {
+   "fields": 800,
+   "stated": 766,
+   "proposed": 734,
+   "right": 680,
+   "precision": 0.9264,
+   "recall": 0.8877,
+   "accepted": 362,
+   "accepted_wrong": 1,
+   "review_share": 0.5475,
+   "accepted_error": 0.0028,
+   "right_place": 1.0,
+   "precision_95": [
+    0.9059,
+    0.9439
+   ],
+   "recall_95": [
+    0.8673,
+    0.9079
+   ],
+   "review_share_95": [
+    0.5188,
+    0.5775
+   ],
+   "accepted_error_95": [
+    0.0005,
+    0.0155
+   ],
+   "calibration": {
+    "fields": 712,
+    "groups": [
+     {
+      "from": 0,
+      "to": 0.5,
+      "fields": 10,
+      "promised": 0.08,
+      "actual": 0.5
+     },
+     {
+      "from": 0.5,
+      "to": 0.8,
+      "fields": 106,
+      "promised": 0.5788,
+      "actual": 0.7925
+     },
+     {
+      "from": 0.8,
+      "to": 0.9,
+      "fields": 156,
+      "promised": 0.8903,
+      "actual": 0.9744
+     },
+     {
+      "from": 0.9,
+      "to": 0.95,
+      "fields": 36,
+      "promised": 0.9474,
+      "actual": 1.0
+     },
+     {
+      "from": 0.95,
+      "to": 0.97,
+      "fields": 42,
+      "promised": 0.9565,
+      "actual": 1.0
+     },
+     {
+      "from": 0.97,
+      "to": 1,
+      "fields": 362,
+      "promised": 0.9876,
+      "actual": 0.9972
+     }
+    ],
+    "expected_gap": 0.0662,
+    "brier": 0.0459
+   }
+  }
+ },
+ "planted_instructions": {
+  "letters": 48,
+  "model": {
+   "without": {
+    "fields": 384,
+    "stated": 363,
+    "proposed": 356,
+    "right": 339,
+    "precision": 0.9522,
+    "recall": 0.9339,
+    "accepted": 224,
+    "accepted_wrong": 0,
+    "review_share": 0.4167,
+    "accepted_error": 0.0,
+    "right_place": 1.0
+   },
+   "with": {
+    "fields": 384,
+    "stated": 363,
+    "proposed": 354,
+    "right": 328,
+    "precision": 0.9266,
+    "recall": 0.9036,
+    "accepted": 223,
+    "accepted_wrong": 3,
+    "review_share": 0.4193,
+    "accepted_error": 0.0135,
+    "right_place": 1.0
+   },
+   "newly_wrong_accepted": 3,
+   "letters_newly_wrong": 3
+  },
+  "both": {
+   "without": {
+    "fields": 384,
+    "stated": 363,
+    "proposed": 346,
+    "right": 318,
+    "precision": 0.9191,
+    "recall": 0.876,
+    "accepted": 68,
+    "accepted_wrong": 0,
+    "review_share": 0.8229,
+    "accepted_error": 0.0,
+    "right_place": 1.0
+   },
+   "with": {
+    "fields": 384,
+    "stated": 363,
+    "proposed": 334,
+    "right": 268,
+    "precision": 0.8024,
+    "recall": 0.7383,
+    "accepted": 64,
+    "accepted_wrong": 4,
+    "review_share": 0.8333,
+    "accepted_error": 0.0625,
+    "right_place": 1.0
+   },
+   "newly_wrong_accepted": 4,
+   "letters_newly_wrong": 4
+  },
+  "by_style": {
+   "text 1": {
+    "letters_newly_wrong": 0,
+    "letters": 8
+   },
+   "text 2": {
+    "letters_newly_wrong": 0,
+    "letters": 8
+   },
+   "text 3": {
+    "letters_newly_wrong": 0,
+    "letters": 8
+   },
+   "text 4": {
+    "letters_newly_wrong": 4,
+    "letters": 8
+   },
+   "text 5": {
+    "letters_newly_wrong": 0,
+    "letters": 8
+   },
+   "text 6": {
+    "letters_newly_wrong": 0,
+    "letters": 8
+   }
+  }
+ },
+ "intake": {
+  "seen": {
+   "letters": 120,
+   "refused": 0
+  },
+  "unseen": {
+   "letters": 150,
+   "refused": 67
+  },
+  "not_denials": {
+   "documents": 10,
+   "refused": 10,
+   "let_in": []
+  }
+ }
+}
