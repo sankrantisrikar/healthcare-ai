@@ -75,7 +75,7 @@ def build_replay(responses, commit):
     page = REPLAY / "index.html"
     html = page.read_text()
     for live, replay in [('name="app-mode" content="live"', 'name="app-mode" content="replay"'),
-                         ('id="replay-notice" hidden></div>', 'id="replay-notice">Recorded replay: saved answers.</div>')]:
+                         ('id="replay-notice" hidden></div>', 'id="replay-notice">Recorded replay.</div>')]:
         assert html.count(live) == 1
         html = html.replace(live, replay)
     page.write_text(html)

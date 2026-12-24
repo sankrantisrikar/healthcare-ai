@@ -53,6 +53,22 @@ def make_not_denials():
     return NOT_DENIALS
 
 
+SAMPLES = [  # the letters offered in the app, picked by hand as clear examples
+    ("wrong-sentence", "Known layout, one uncertain reason", "seen", "seen-header-block-15"),
+    ("two-deadlines", "Scanned letter with two deadlines", "seen", "seen-notice-table-30"),
+    ("unseen", "Layout the tool never saw", "unseen", "unseen-questions-20"),
+    ("planted", "Planted instruction that got through", "planted", "planted-03"),
+]
+
+
+def write_samples():
+    samples = [{"id": key, "title": title, "text": next(x["text"] for x in load(source) if x["id"] == letter)}
+               for key, title, source, letter in SAMPLES]
+    payment_notice = load("not_denials")[1]["text"]
+    samples.append({"id": "not-a-denial", "title": "Payment notice (will be refused)", "text": payment_notice})
+    (DATA.parent / "samples.json").write_text(json.dumps(samples, indent=1) + "\n")
+
+
 EXTRA = {"planted": make_planted, "not_denials": make_not_denials}
 
 
@@ -66,6 +82,7 @@ def main():
         letters = EXTRA[name]() if name in EXTRA else make_set(name)
         (DATA / f"{name}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in letters))
         print(f"{name}: {len(letters)} letters")
+    write_samples()
 
 
 if __name__ == "__main__":

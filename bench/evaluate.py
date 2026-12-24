@@ -76,29 +76,37 @@ def measure(rows):
 
 
 def with_intervals(rows, seed=0):
-    """95% intervals from resampling whole letters."""
+    """95% intervals from resampling whole letters. Errors are too few for that, so they get a Wilson interval."""
     letters = defaultdict(list)
     for r in rows:
         letters[r["letter"]].append(r)
     counts = [measure_counts(group) for group in letters.values()]
     rng, draws = random.Random(seed), defaultdict(list)
     for _ in range(RESAMPLES):
-        n, stated, proposed, right, accepted, wrong = map(sum, zip(*rng.choices(counts, k=len(counts))))
+        n, stated, proposed, right, accepted = map(sum, zip(*rng.choices(counts, k=len(counts))))
         for name, top, bottom in (("precision", right, proposed), ("recall", right, stated),
-                                  ("review_share", n - accepted, n), ("accepted_error", wrong, accepted)):
+                                  ("review_share", n - accepted, n)):
             if bottom:
                 draws[name].append(top / bottom)
     result = measure(rows)
     for name, values in draws.items():
         values.sort()
         result[f"{name}_95"] = [round(values[int(len(values) * q)], 4) for q in (0.025, 0.975)]
+    result["accepted_error_95"] = wilson(result["accepted_wrong"], result["accepted"])
     return result
 
 
+def wilson(wrong, n, z=1.96):
+    if not n:
+        return [0.0, 1.0]
+    p, spread = wrong / n, z * ((wrong / n * (1 - wrong / n) + z * z / (4 * n)) / n) ** 0.5
+    middle, scale = p + z * z / (2 * n), 1 + z * z / n
+    return [round(max(0.0, (middle - spread) / scale), 4), round((middle + spread) / scale, 4)]
+
+
 def measure_counts(rows):
-    accepted = [r for r in rows if r["accepted"]]
     return (len(rows), sum(r["state"] == "stated" for r in rows), sum(r["proposed"] for r in rows),
-            sum(r["right"] for r in rows), len(accepted), sum(not r["right"] for r in accepted))
+            sum(r["right"] for r in rows), sum(r["accepted"] for r in rows))
 
 
 def by(rows, key):
@@ -202,14 +210,22 @@ def planted():
     return result
 
 
+def refused(text):
+    try:
+        take_in(text.encode())
+    except Refused as reason:
+        return str(reason)
+    return None
+
+
+def behind_the_door(read, rows):
+    """The same rows, but a person gets every value of a letter that the check at the door refuses."""
+    out = {letter["id"] for letter, _ in read if refused(letter["text"])}
+    return measure([{**r, "accepted": r["accepted"] and r["letter"] not in out} for r in rows])
+
+
 def intake():
     """Does the check at the door let denial letters in and keep other documents out?"""
-    def refused(text):
-        try:
-            take_in(text.encode())
-        except Refused as reason:
-            return str(reason)
-        return None
     result = {}
     for name in ("seen", "unseen"):
         letters = load(name)
@@ -236,6 +252,7 @@ def main():
             "modes": {mode: {**with_intervals(r), "by_field": by(r, "field"), "by_layout": by(r, "layout"),
                              "by_scanned": by(r, "scanned"), "by_state": by(r, "state"), "trade_off": trade_off(r),
                              "calibration": calibration(r)} for mode, r in rows.items()},
+            "both_with_door_check": behind_the_door(read, rows["both"]),
             "both_against_rules": compare(rows, "both", "rules"), "both_against_model": compare(rows, "both", "model"),
             "accepted_wrong": [{k: r[k] for k in ("letter", "field", "state", "signs")}
                                for r in rows["both"] if r["accepted"] and not r["right"]],

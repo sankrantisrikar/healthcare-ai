@@ -73,3 +73,12 @@ If one person writes the letters and the rules, the rules score near 100% and pr
 ## Out of scope
 
 Character recognition, PDF, several payers, logins and permissions, encryption, appeals writing, and any connection to a real system. This is not a HIPAA-compliant product and must not be given real patient data.
+
+## Changes made while building
+
+- **A sign for unexplained values.** While looking at the `develop` letters, a contradictory amount had no label the rules know. Now a value that no field claims weakens all fields of its kind. This was before the readers were frozen.
+- **Quotes may lack a thousands comma.** The model wrote `4224.65` for `$4,224.65`. The match now ignores commas inside numbers, but refuses part of a longer number. Also before the freeze.
+- **Wilson intervals for errors.** Resampling letters gives "0% to 0%" when no error occurred, which says too much. Changed after the first results; the counts did not change.
+- **Nothing was changed after seeing the unseen letters.** That includes three things that look bad: the check at the door refuses 45% of unseen denial letters, one planted text gets false reasons accepted, and the combination is worse than the model alone where the rules misread a new table.
+- **Known imperfection in the letters.** Half of the unreadable dates have the damaged digit in the year, where a person could guess it. They still count as unreadable. The author of the unseen layouts reported this; the generator was left alone, because recordings already existed.
+- **Demo letters are picked by hand** as clear examples. All come from the test sets.

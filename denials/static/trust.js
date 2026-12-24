@@ -18,7 +18,8 @@ export function drawTrust(evaluation) {
     `On ${evaluation.sets.seen.letters} new letters in the layouts the tool was built for, ${both.seen.accepted_wrong} of `
     + `${both.seen.accepted.toLocaleString("en-US")} automatically accepted values were wrong. On ${evaluation.sets.unseen.letters} letters in `
     + `${evaluation.sets.unseen.layouts} layouts it had never seen, ${both.unseen.accepted_wrong} of ${both.unseen.accepted.toLocaleString("en-US")} were wrong, `
-    + `and ${percent(both.unseen.review_share, 0)} of the values went to a person instead of ${percent(both.seen.review_share, 0)}.`;
+    + `and ${percent(both.unseen.review_share, 0)} of the values went to a person instead of ${percent(both.seen.review_share, 0)}. The check at the door is weaker: as files, `
+    + `${evaluation.intake.unseen.refused} of those ${evaluation.intake.unseen.letters} letters would have been refused as \u201Cnot a denial letter\u201D.`;
   document.getElementById("chart").replaceChildren(chart(both, at));
   document.getElementById("chart-note").textContent =
     `Each step is one confidence level. Dots mark the level in use, ${at}. Invented letters, recorded model answers.`;
@@ -26,7 +27,7 @@ export function drawTrust(evaluation) {
 }
 
 function chart(both, at) {
-  const [w, h, left, right, top, bottom] = [640, 300, 52, 130, 30, 44];
+  const [w, h, left, right, top, bottom] = [innerWidth < 832 ? 380 : 640, 300, 52, 24, 30, 44]; // drawn near its real size, so text stays readable
   const top_error = Math.max(0.02, ...GROUPS.flatMap(([key]) => both[key].trade_off.map((p) => p.error)));
   const limit = Math.ceil(top_error * 50) / 50;
   const x = (v) => left + v * (w - left - right);
@@ -50,8 +51,8 @@ function chart(both, at) {
       hit.append(svg("title", {}, `${name}, confidence ${p.threshold}: ${percent(p.review_share)} to a person, ${p.wrong} of ${p.accepted} accepted are wrong`));
       root.append(hit);
     }
-    root.append(svg("line", { class: `line ${style}`, x1: w - right + 6, x2: w - right + 26, y1: top + 20 + i * 24, y2: top + 20 + i * 24 }),
-      svg("text", { class: "name", x: w - right + 32, y: top + 24 + i * 24 }, name));
+    root.append(svg("line", { class: `line ${style}`, x1: w - right - 140, x2: w - right - 116, y1: top + 20 + i * 24, y2: top + 20 + i * 24 }),
+      svg("text", { class: "name", x: w - right - 108, y: top + 24 + i * 24 }, name));
   });
   return root;
 }

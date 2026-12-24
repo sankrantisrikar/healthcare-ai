@@ -56,7 +56,8 @@ def test_whole_way_from_sample_to_record(port):
 @pytest.mark.parametrize(("method", "path", "body", "status"), [
     ("POST", "/api/letters", b"%PDF-1.4", 422), ("POST", "/api/letters", b"", 422),
     ("POST", "/api/letters", b"x" * (MAX_BYTES + 5), 422), ("POST", "/api/letters/1/fields/member_id", b"{", 400),
-    ("POST", "/api/letters/1/fields/member_id", b"\xff\xfe", 400), ("POST", "/api/letters/1/fields/member_id", b"[]", 422),
+    ("POST", "/api/letters/1/fields/member_id", b"\xff\xfe", 400),
+    ("POST", "/api/letters/1/fields/member_id", b"[]", 422),
     ("GET", "/api/letters/999", None, 404), ("GET", "/../server.py", None, 404), ("GET", "/%2e%2e/store.py", None, 404),
     ("POST", "/api/samples/none", None, 404), ("GET", "/nothing", None, 404),
 ])

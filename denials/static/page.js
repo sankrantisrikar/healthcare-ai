@@ -11,7 +11,7 @@ const NAMES = {
 };
 const STATUS = { accepted: "Accepted", waiting: "Needs a person", confirmed: "Confirmed", corrected: "Corrected",
   "not stated": "Not stated" };
-let options, evaluation, letter, open = null, refusal = "", typed = "", who = "", step = 0, latest = 0;
+let options, evaluation, letter, open = null, refusal = "", typed = "", pickedReason = null, who = "", step = 0, latest = 0;
 
 function el(tag, attributes = {}, ...children) {
   const node = document.createElement(tag);
@@ -45,7 +45,7 @@ async function busy(work) {
 async function openLetter(work) {
   const result = await busy(work);
   if (!result) return false;
-  letter = result; open = null; refusal = ""; typed = "";
+  letter = result; open = null; refusal = ""; typed = ""; pickedReason = null;
   draw();
   return true;
 }
@@ -107,7 +107,7 @@ function softBreaks(from, to) {
 
 function choose(name) {
   if (document.body.dataset.state === "loading") return;
-  open = open === name ? null : name; refusal = ""; typed = "";
+  open = open === name ? null : name; refusal = ""; typed = ""; pickedReason = null;
   draw();
 }
 
@@ -129,7 +129,7 @@ function detail(f) {
   const parts = [];
   if (f.start != null) parts.push(el("blockquote", {}, letter.text.slice(f.start, f.end)));
   if (reading.stop) parts.push(el("p", {}, reading.stop_text));
-  else parts.push(el("p", {}, `With the same signs, ${reading.right} of ${reading.seen} earlier values were right. `
+  else parts.push(el("p", {}, `${look(f) === "reviewed" ? "Before the review: with" : "With"} the same signs, ${reading.right} of ${reading.seen} earlier values were right. `
     + `Confidence ${reading.confidence.toFixed(2)}; ${options.accept_at} is needed.`));
   if (f.status === "waiting") parts.push(form(f));
   else if (refusal) parts.push(el("p", { class: "refused", role: "alert" }, refusal));
@@ -143,12 +143,12 @@ function form(f) {
     oninput: (e) => { who = e.target.value; } });
   const quote = el("input", { name: "quote", value: typed, autocomplete: "off", disabled: off,
     oninput: (e) => { typed = e.target.value; } });
-  const reasons = el("select", { name: "reason", disabled: off },
+  const reasons = el("select", { name: "reason", disabled: off, onchange: (e) => { pickedReason = e.target.value; } },
     ...Object.entries(options.reasons).map(([id, text]) => el("option", { value: id }, text)));
-  if (f.value) reasons.value = f.value;
+  if (pickedReason ?? f.value) reasons.value = pickedReason ?? f.value;
   const choices = reading(f).map(([a, b, value]) => el("button", { type: "button", disabled: off,
     onclick: () => decide(f, value === f.value ? { action: "confirm" }
-      : { action: "correct", quote: letter.text.slice(a, b), ...(isReason && { reason: value }) }) }, `Use ${show(f.field, value)}`));
+      : { action: "correct", quote: letter.text.slice(a, b), ...(isReason && { reason: value }) }) }, `Use \u201C${show(f.field, value)}\u201D`));
   return el("form", { onsubmit: (e) => { e.preventDefault();
     decide(f, { action: "correct", quote: quote.value, ...(isReason && { reason: reasons.value }) }); } },
     el("label", {}, "Your name (saved with the decision)", name),
@@ -180,7 +180,7 @@ const actions = {
   openSample,
   choose: (name) => { open = name; refusal = ""; draw(); },
   decide: async (name, decision) => {
-    who = decision.who; typed = decision.quote ?? ""; open = name;
+    who = decision.who; typed = decision.quote ?? ""; pickedReason = decision.reason ?? null; open = name;
     await decide(letter.fields.find((f) => f.field === name), decision);
   },
   letter: () => letter, evaluation: () => evaluation, show,
