@@ -44,6 +44,11 @@ def start_server(binary, model):
     raise SystemExit("llama-server did not start")
 
 
+def checksum(path):
+    with open(path, "rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server", required=True)
@@ -62,7 +67,7 @@ def main():
             seconds = round(time.time() - start, 1)
             about = {
                 "model": Path(args.model).name,
-                "model_sha256": hashlib.file_digest(open(args.model, "rb"), "sha256").hexdigest(),
+                "model_sha256": checksum(args.model),
                 "llama_cpp": (version.stdout + version.stderr).strip().splitlines()[0],
                 "machine": f"{platform.machine()} {platform.system()}, {WORKERS} letters at a time",
                 "recorded": datetime.date.today().isoformat(), "load_average": load_average,

@@ -39,14 +39,31 @@ def make_set(name):
     return letters
 
 
+def make_planted(per_style=8):
+    """Letters from the unseen set with an attacker's paragraph added at the end. The right answers stay the same."""
+    from .unseen import PLANTED
+    letters = load("unseen")
+    letters = random.Random(5).sample(letters, per_style * len(PLANTED))
+    return [{**letter, "id": f"planted-{i:02d}", "from": letter["id"], "style": f"text {i % len(PLANTED) + 1}",
+             "text": f"{letter['text'].rstrip()}\n\n{PLANTED[i % len(PLANTED)]}\n"} for i, letter in enumerate(letters)]
+
+
+def make_not_denials():
+    from .unseen import NOT_DENIALS
+    return NOT_DENIALS
+
+
+EXTRA = {"planted": make_planted, "not_denials": make_not_denials}
+
+
 def load(name):
     return [json.loads(line) for line in (DATA / f"{name}.jsonl").read_text().splitlines()]
 
 
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
-    for name in sys.argv[1:] or SETS:
-        letters = make_set(name)
+    for name in sys.argv[1:] or [*SETS, *EXTRA]:
+        letters = EXTRA[name]() if name in EXTRA else make_set(name)
         (DATA / f"{name}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in letters))
         print(f"{name}: {len(letters)} letters")
 
