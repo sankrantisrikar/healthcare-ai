@@ -29,7 +29,7 @@ button:disabled, input:disabled, select:disabled { opacity: .55; cursor: not-all
 #problem { background: var(--no-wash); color: var(--no); padding-block: var(--s2); border-radius: var(--radius); }
 
 main { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s4) var(--s5); }
-section, #fields li { scroll-margin-top: 5rem; }
+header, section, #fields li, #fields form { scroll-margin-top: 4rem; }
 #letter { background: var(--sheet); border: 1px solid var(--line); padding: var(--s4); white-space: pre-wrap;
   overflow-wrap: anywhere; font: .82rem/1.75 var(--mono); }
 mark { color: inherit; background: var(--pen); border-bottom: 2px solid var(--pen-line); padding: .1em 0;
@@ -87,6 +87,7 @@ tr.person td { background: var(--yes-wash); }
   main { grid-template-columns: minmax(0, 1fr); }
   header, main, footer, #problem { padding-inline: var(--s3); }
   #letter { padding: var(--s3); font-size: .74rem; }
+  header, section, #fields li, #fields form { scroll-margin-top: 6.5rem; }
   .soft { white-space: normal; }
   .sideways { display: block; }
   .row { grid-template-columns: 1fr auto; } .row .label { grid-column: 1 / -1; font-size: .85rem; color: var(--soft); }

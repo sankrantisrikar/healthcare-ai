@@ -223,7 +223,7 @@ document.addEventListener("selectionchange", () => {
 
 async function begin() {
   if (REPLAY) {
-    $("replay-notice").textContent = `Recorded replay. These are saved answers from a real run on ${await recordedAt()}. Nothing is running behind this page.`;
+    $("replay-notice").textContent = `Recorded replay: saved answers from a real run on ${await recordedAt()}. Nothing runs behind this page.`;
     $("replay-notice").hidden = false;
     $("file").disabled = true;
   }
